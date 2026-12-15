@@ -1,0 +1,20 @@
+name: CI-CD Pipeline
+on: [push]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build and Test
+        run: |
+          python3 app.py
+          python3 -c "from app import add; assert add(2, 3) == 5"
+
+      - name: Deploy Package
+        run: |
+          mkdir -p dist
+          cp app.py dist/
+          echo "Deployed successfully"
